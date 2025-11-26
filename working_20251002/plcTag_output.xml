@@ -1,0 +1,15 @@
+<!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+<ExternalInterface ID="{{NEW UUID}}" Name="{{OUTPUT PLC TAG NAME}}" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+    <Attribute Name="DataType" AttributeDataType="xs:string">
+        <Value>{{OUTPUT PLC TAG DATA TYPE}}</Value>
+    </Attribute>
+    <Attribute Name="IoType" AttributeDataType="xs:string">
+        <Value>Output</Value>
+    </Attribute>
+    <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+        <Value>{{OUTPUT PLC TAG ADDRESS}}</Value>
+    </Attribute>
+    <Attribute Name="Comment" AttributeDataType="xs:string">
+        <Value>{{PLC TAG COMMENT}}</Value>
+    </Attribute>
+</ExternalInterface>

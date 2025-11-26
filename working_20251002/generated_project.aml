@@ -1,0 +1,874 @@
+<?xml version="1.0" ?>
+<CAEXFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" FileName="" SchemaVersion="2.15" xsi:noNamespaceSchemaLocation="CAEX_ClassModel_V2.15.xsd">
+  <AdditionalInformation AutomationMLVersion="2.0"/>
+  <AdditionalInformation DocumentVersions="Recommendations">
+    <Document DocumentIdentifier="AR APC" Version="1.4.0"/>
+  </AdditionalInformation>
+  <InstanceHierarchy Name="APC Sample Instance Hierarchy">
+    <InternalElement ID="436e4965-e897-4efe-9496-6a383aa2609b" Name="">
+      <InternalElement ID="55249b03-9bf7-4d24-9609-6c57f1867e30" Name="PN/IE_2">
+        <Attribute Name="Type" AttributeDataType="xs:string">
+          <Value>Ethernet</Value>
+        </Attribute>
+        <ExternalInterface ID="80e0c3f6-5710-4963-a016-ccc663671d21" Name="LogicalEndPoint_Subnet" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+        <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Subnet"/>
+      </InternalElement>
+      <InternalElement ID="2ed44f4a-9b14-4581-a56a-d37a497a070f" Name="CAEX IMPORT">
+				
+        <InternalElement ID="0dcbc7ea-723b-4080-8508-46bc5b08d11c" Name="===+++ACS.LVN1-KZ10">
+          <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+            <Value>System:Device.S71500</Value>
+          </Attribute>
+          <InternalElement ID="e2012fbf-00f4-4655-b115-e11067adc459" Name="Rail_0">
+            <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+              <Value>0</Value>
+            </Attribute>
+            <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+              <Value>OrderNumber:6ES7 590-1***0-0AA0</Value>
+            </Attribute>
+            <InternalElement ID="37e690c0-7f87-4072-a908-cb4b6f58fa32" Name="===+++ACS.LVN1-KZ10">
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <Value>1</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>OrderNumber:6ES7 518-4FX00-1AB0</Value>
+              </Attribute>
+              <InternalElement ID="0ed8fd11-2941-4078-8cb3-b6e446ba08ef" Name="===+++ACS-KZ1">
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="30f13b83-4e7c-4fff-9491-92d592b5dfa4" Name="===+++ACS-KZ1_1_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>typeIO_IFM.ALXXXX_2Bytes+PQI_plcTag</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>0.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressed Air Pressure, SED.IFM.PN2694, ===UTIL.CA+++ACS-BP1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="15672fd7-7227-4fdd-bb0d-fa6ce39dc770" Name="===+++ACS-KZ1_2_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Word</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>W4</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressed Run, DO, ===UTIL.CA+++ACS-BP1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="61bc4b50-4e79-42d4-9f88-59d70fae2d76" Name="===+++ACS-KZ1_3_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>typeIO_IFM.ALXXXX_2Bytes+PQI_plcTag</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>6.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressed Stop, DO, ===UTIL.CA+++ACS-BP1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="7486f4d0-d988-4ead-8768-4947da9460ec" Name="===+++ACS-KZ1_2_OUT" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>typeIO_IFM.ALXXXX_15Bytes_plcTag</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Output</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>0.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressed Run, DO, ===UTIL.CA+++ACS-BP1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="6a5a79f8-0e0a-4e3c-a668-7dbd9f7927a5" Name="===+++ACS-KZ1_3_OUT" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Word</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Output</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>W16</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressed Stop, DO, ===UTIL.CA+++ACS-BP1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/TagTable"/>
+              </InternalElement>
+              <InternalElement ID="c07757ed-e895-46b2-b990-490e9c24f5c5" Name="===+++ACS.LVN1-KZ1">
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="cacdac24-19cf-4423-8480-ef7088498e03" Name="===+++ACS.LVN1-KZ2_0_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Int</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>W10</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressed Air Dew Point, SED.MCL.EA2-TX-M12+B3+C1+D1, ===UTIL.CA+++ACS-BM1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="9d1091e0-4a0a-4e12-9f04-a7c05c6a829b" Name="===+++ACS.LVN1-KZ3_0_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Bool</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>18.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Air Compressor 1 Motor Running (NO), SED.ING.RS22IE, ===UTIL.CW+++ACS-GQ1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="0027cbf6-2008-4d56-8376-7635fe31ac59" Name="===+++ACS.LVN1-KZ3_1_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Bool</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>18.1</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Air Compressor 1 Alarm (NO), SED.ING.RS22IE, ===UTIL.CW+++ACS-GQ1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="b22cbf3e-c1e9-4a3b-bf3c-6a81274450af" Name="===+++ACS.LVN1-KZ5_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>LWord</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>20.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Air Compressor 1, SED.ING.RS22IE, ===UTIL.CW+++ACS-GQ1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="390d6e79-6ff8-4850-9f02-3d19cf86f3ee" Name="===+++ACS.LVN1-KZ4_0_OUT" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Bool</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Output</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>18.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressor 1 Remote Start Relay, SED.PXC.2966171, ===+++ACS.LVN1-KF1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="49ba7e88-705f-4e1e-8568-74aeeb2f5c2e" Name="===+++ACS.LVN1-KZ4_1_OUT" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>Bool</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Output</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>18.1</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Compressor 1 Remote Stop Relay, SED.PXC.2966171, ===+++ACS.LVN1-KF2</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/TagTable"/>
+              </InternalElement>
+              <InternalElement ID="d0ceb556-01c8-4880-9cd6-99ffc54c7bc9" Name="===VAR.FE1+++DGF-TA1">
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="94e3e45b-1f67-4f57-97d3-856035ca1013" Name="===VAR.FE1+++DGF-TA1_IN" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>typeIO_VAC.VACON0100_plcTag_ST1+8PDI</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Input</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>28.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Auger, SED.VAC.VACON0100-3L-0016-4-X-R02, ===VAR.FE1+++DGF-TA1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <!--PLC tag address information that gets inserted into CPUs inside tag tables-->
+                <ExternalInterface ID="5b03f121-3941-4d19-8594-221ab5e00cea" Name="===VAR.FE1+++DGF-TA1_OUT" RefBaseClassPath="AutomationProjectConfigurationInterfaceClassLib/Tag">
+                  <Attribute Name="DataType" AttributeDataType="xs:string">
+                    <Value>typeIO_VAC.VACON0100_plcTag_ST1+8PDQ</Value>
+                  </Attribute>
+                  <Attribute Name="IoType" AttributeDataType="xs:string">
+                    <Value>Output</Value>
+                  </Attribute>
+                  <Attribute Name="LogicalAddress" AttributeDataType="xs:string">
+                    <Value>20.0</Value>
+                  </Attribute>
+                  <Attribute Name="Comment" AttributeDataType="xs:string">
+                    <Value>P&amp;IDTAG Auger, SED.VAC.VACON0100-3L-0016-4-X-R02, ===VAR.FE1+++DGF-TA1</Value>
+                  </Attribute>
+                </ExternalInterface>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/TagTable"/>
+              </InternalElement>
+              <InternalElement ID="cbd210d2-cd6b-44da-b7c5-714a07a62edf" Name="PROFINET interface_1">
+                <Attribute Name="Label" AttributeDataType="xs:string">
+                  <Value>X1</Value>
+                </Attribute>
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <Value>32768</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <InternalElement ID="44b0d04e-142e-446c-a42a-de12c97fb2e2" Name="E1">
+                  <Attribute Name="SubnetMask" AttributeDataType="xs:string">
+                    <Value>255.255.255.0</Value>
+                  </Attribute>
+                  <Attribute Name="IpProtocolSelection" AttributeDataType="xs:string">
+                    <Value>Project</Value>
+                  </Attribute>
+                  <Attribute Name="Type" AttributeDataType="xs:string">
+                    <Value>Ethernet</Value>
+                  </Attribute>
+                  <Attribute Name="NetworkAddress" AttributeDataType="xs:string">
+                    <Value/>
+                  </Attribute>
+                  <ExternalInterface ID="a7b37c6d-28c9-4a69-bce6-bda2b78930ed" Name="LogicalEndPoint_Node" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Node"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationEthernetRoleClassLib/NodeEthernet"/>
+                </InternalElement>
+                <InternalElement ID="2eac91f3-a457-41e1-9787-38d7d705d8c0" Name="PROFINET IO-System">
+                  <Attribute Name="Number" AttributeDataType="xs:int">
+                    <Value>100</Value>
+                  </Attribute>
+                  <ExternalInterface ID="9948bbbf-6a66-4798-a5d5-c38b3b174b94" Name="LogicalEndPoint_IoSystem" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/IoSystem"/>
+                </InternalElement>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/CommunicationInterface"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              <!--<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationProfiSafeRoleClassLib/DeviceItemProfiSafe" /> might have to uncomment for F-CPUs-->
+            </InternalElement>
+            <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+          </InternalElement>
+          <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Device"/>
+        </InternalElement>
+        <!--Device that gets inserted into the project template-->
+        <InternalElement ID="7344bd69-ca06-4fd7-ae26-e2a56fcc248b" Name="===VAR.FE1+++DGF-TA1">
+          <!--station-->
+          <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+            <Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/D</Value>
+          </Attribute>
+          <InternalElement ID="218d47e9-9310-4639-99fb-0f5da0199ffa" Name="Rack">
+            <!--rack-->
+            <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+              <!--rack number-->
+              <Value>0</Value>
+            </Attribute>
+            <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+              <Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/R/V100_DAP</Value>
+            </Attribute>
+            <InternalElement ID="d4ef07ae-27c6-4ebe-b5de-25e9428e0f48" Name="===VAR.FE1+++DGF-TA1">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>0</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/DAP/V100_DAP</Value>
+              </Attribute>
+              <InternalElement ID="64a60a89-6eae-43ad-9986-3ad4f6bbda2b" Name="Interface">
+                <!--channel-->
+                <Attribute Name="Label" AttributeDataType="xs:string">
+                  <Value>X1</Value>
+                </Attribute>
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <ExternalInterface ID="70e43e01-e8b2-4630-8cf6-e402553ed0f1" Name="LogicalEndPoint_Interface" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                <InternalElement ID="46f78916-3bbc-495d-9ee4-4817b65d3950" Name="IE1">
+                  <Attribute Name="SubnetMask" AttributeDataType="xs:string">
+                    <Value>255.255.255.0</Value>
+                  </Attribute>
+                  <Attribute Name="IpProtocolSelection" AttributeDataType="xs:string">
+                    <Value>Project</Value>
+                  </Attribute>
+                  <Attribute Name="Type" AttributeDataType="xs:string">
+                    <Value>Ethernet</Value>
+                  </Attribute>
+                  <Attribute Name="NetworkAddress" AttributeDataType="xs:string">
+                    <Value/>
+                  </Attribute>
+                  <ExternalInterface ID="c970c572-35a1-4065-8abe-dac0b1b90d6d" Name="LogicalEndPoint_Node" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Node"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationEthernetRoleClassLib/NodeEthernet"/>
+                </InternalElement>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/CommunicationInterface"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <InternalElement ID="af7f2639-6ee1-4627-8490-1406d5f6caf6" Name="ST1 + 8 PD_1">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>1</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/M/IDM_PROFIDRIVE_STD1_PLUS_8PD</Value>
+              </Attribute>
+              <InternalElement ID="a1157edf-96c5-4e8e-9812-b8d24f7079bb" Name="ST1 + 8 PD">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>0</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>28</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>160</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                  <Attribute Name="2">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>20</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>160</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Output</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+          </InternalElement>
+          <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Device"/>
+        </InternalElement>
+        <!--Device that gets inserted into the project template-->
+        <InternalElement ID="5c9598c4-4bf0-4b27-b512-1964f7453e44" Name="===+++ACS.LVN1-KZ1">
+          <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+            <Value>System:Device.ET200SP</Value>
+          </Attribute>
+          <InternalElement ID="9a3eaa6f-12cd-4a01-8243-8613cfc77aa6" Name="Rack_0">
+            <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+              <Value>0</Value>
+            </Attribute>
+            <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+              <Value>System:Rack.ET200SP</Value>
+            </Attribute>
+            <InternalElement ID="cf19e180-0792-4f21-b349-9b4843419697" Name="===+++ACS.LVN1-KZ1">
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <Value>0</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>OrderNumber:6ES7 155-6AU00-0BN0</Value>
+              </Attribute>
+              <InternalElement ID="f07c0cbc-8a62-4078-b62b-3ed0551f69fa" Name="===+++ACS.LVN1-KZ1">
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <Value>0</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <InternalElement ID="5da530da-743f-4da2-a73d-e9cb6e9dd144" Name="===+++ACS.LVN1-KZ1">
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <Value>127</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>OrderNumber:6ES7 193-6AR00-0AA0</Value>
+                </Attribute>
+                <InternalElement ID="f7337061-6d9e-4e41-b4c3-ad2f6cd8ed4f" Name="PROFINET interface">
+                  <Attribute Name="Label" AttributeDataType="xs:string">
+                    <Value>X1</Value>
+                  </Attribute>
+                  <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                    <Value>1</Value>
+                  </Attribute>
+                  <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                    <Value>true</Value>
+                  </Attribute>
+                  <ExternalInterface ID="fa9ee4f9-cc8a-4e19-9bbc-3824ae55a8a6" Name="LogicalEndPoint_Interface" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                  <InternalElement ID="54d24659-d0f5-4c60-a5c4-e5f53abcfbef" Name="IE1">
+                    <Attribute Name="SubnetMask" AttributeDataType="xs:string">
+                      <Value>255.255.255.0</Value>
+                    </Attribute>
+                    <Attribute Name="IpProtocolSelection" AttributeDataType="xs:string">
+                      <Value>Project</Value>
+                    </Attribute>
+                    <Attribute Name="Type" AttributeDataType="xs:string">
+                      <Value>Ethernet</Value>
+                    </Attribute>
+                    <Attribute Name="NetworkAddress" AttributeDataType="xs:string">
+                      <Value/>
+                    </Attribute>
+                    <ExternalInterface ID="ece7aa66-d131-486f-9bd7-2d8910df4818" Name="LogicalEndPoint_Node" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                    <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Node"/>
+                    <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationEthernetRoleClassLib/NodeEthernet"/>
+                  </InternalElement>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/CommunicationInterface"/>
+                </InternalElement>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <!--Device that gets inserted into the et200sp template modules-->
+            <InternalElement ID="596f88d6-e175-4018-b7bb-187ab591576f" Name="===+++ACS.LVN1-KZ2">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>1</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>OrderNumber:6ES7 134-6GD01-0BA1</Value>
+              </Attribute>
+              <InternalElement ID="5f4d7256-211d-4b70-be86-e45d954e8d1b" Name="===+++ACS.LVN1-KZ2">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>10</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>64</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <!--Device that gets inserted into the et200sp template modules-->
+            <InternalElement ID="4e1b5882-4f29-4b16-905f-c93d35cb4bf2" Name="===+++ACS.LVN1-KZ3">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>2</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>OrderNumber:6ES7 131-6BF01-0BA0</Value>
+              </Attribute>
+              <InternalElement ID="b743c443-f26f-4720-8a35-97ddcc456d1b" Name="===+++ACS.LVN1-KZ3">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>18</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>8</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <!--Device that gets inserted into the et200sp template modules-->
+            <InternalElement ID="79f09fc6-89f8-4920-9fe1-688a2d384374" Name="===+++ACS.LVN1-KZ4">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>3</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>OrderNumber:6ES7 132-6BD20-0BA0</Value>
+              </Attribute>
+              <InternalElement ID="2a5a20d0-28c3-4fc8-b18a-6d25c4473618" Name="===+++ACS.LVN1-KZ4">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>18</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>8</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Output</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <!--Device that gets inserted into the et200sp template modules-->
+            <InternalElement ID="c3499d77-aa6e-4ce9-bc61-39caa8f8dda4" Name="===+++ACS.LVN1-KZ5">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>4</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>OrderNumber:6ES7 137-6AA01-0BA0</Value>
+              </Attribute>
+              <InternalElement ID="baf9b3e4-bb28-4bfc-b577-b07c11b5f54c" Name="===+++ACS.LVN1-KZ5">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>20</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>64</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+          </InternalElement>
+          <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Device"/>
+        </InternalElement>
+        
+        <!--Device that gets inserted into the project template-->
+        <InternalElement ID="1c68a3ee-5cd0-43cf-b506-22e848c96836" Name="===+++ACS-KZ1">
+          <!--station-->
+          <!--Name of the profinet device-->
+          <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+            <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/D</Value>
+          </Attribute>
+          <InternalElement ID="f82d53c7-5634-488e-8b6f-9010dc987ded" Name="Rack">
+            <!--rack-->
+            <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+              <!--rack number-->
+              <Value>0</Value>
+            </Attribute>
+            <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+              <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/R/DIM 1</Value>
+            </Attribute>
+            <InternalElement ID="da7a1839-8c2d-468c-b791-1377ee6866a0" Name="===+++ACS-KZ1">
+              <!--slot-->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>0</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/DAP/DIM 1</Value>
+              </Attribute>
+              <InternalElement ID="29f6f270-e6ed-4904-9136-07d5048bafa7" Name="X1">
+                <!--channel-->
+                <!--link to IO system-->
+                <Attribute Name="Label" AttributeDataType="xs:string">
+                  <Value>X1</Value>
+                </Attribute>
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                  <Value>true</Value>
+                </Attribute>
+                <ExternalInterface ID="70984626-66f7-4cc1-8880-fe06acdfb8cf" Name="LogicalEndPoint_Interface" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                <InternalElement ID="08352959-6415-4dfb-96e7-0f6b963e5825" Name="IE1">
+                  <!--link to subnet-->
+                  <Attribute Name="SubnetMask" AttributeDataType="xs:string">
+                    <Value>255.255.255.0</Value>
+                  </Attribute>
+                  <Attribute Name="IpProtocolSelection" AttributeDataType="xs:string">
+                    <Value>Project</Value>
+                  </Attribute>
+                  <Attribute Name="Type" AttributeDataType="xs:string">
+                    <Value>Ethernet</Value>
+                  </Attribute>
+                  <Attribute Name="NetworkAddress" AttributeDataType="xs:string">
+                    <Value/>
+                    <!--IP address of the profinet device. LEAVE BLANK TO AUTO POPULATE-->
+                  </Attribute>
+                  <ExternalInterface ID="309b1907-85ab-4b2f-997c-dc51f09709ec" Name="LogicalEndPoint_Node" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Node"/>
+                  <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationEthernetRoleClassLib/NodeEthernet"/>
+                </InternalElement>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/CommunicationInterface"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <InternalElement ID="f0f2b749-c04e-4913-b5d6-bcc43d84b0b1" Name="8 Ports_1">
+              <!--slot -->
+              <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                <!--slot number-->
+                <Value>1</Value>
+              </Attribute>
+              <Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+                <Value>true</Value>
+              </Attribute>
+              <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/DAP/DIM 1#BUILTIN</Value>
+              </Attribute>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="5904d131-3d16-4295-b6ef-59b1bb6bd79b" Name="1">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>1</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x IO-Link 2I</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>0</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>24</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="90a51f5d-64ff-4646-8f11-d2c27742906f" Name="2">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>2</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x IO-Link 1I/15O</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>4</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>16</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                  <Attribute Name="2">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>0</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>120</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Output</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="9b31b113-c646-477e-80c1-cd9b480f0e7e" Name="3">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>3</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x IO-Link 2I/2O</Value>
+                </Attribute>
+                <!--PLC tag address information that gets inserted into devices and device with modules built in-->
+                <Attribute Name="Address">
+                  <RefSemantic CorrespondingAttributePath="OrderedListType"/>
+                  <Attribute Name="1">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>6</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>24</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Input</Value>
+                    </Attribute>
+                  </Attribute>
+                  <Attribute Name="2">
+                    <Attribute Name="StartAddress" AttributeDataType="xs:int">
+                      <Value>16</Value>
+                    </Attribute>
+                    <Attribute Name="Length" AttributeDataType="xs:int">
+                      <Value>16</Value>
+                    </Attribute>
+                    <Attribute Name="IoType" AttributeDataType="xs:string">
+                      <Value>Output</Value>
+                    </Attribute>
+                  </Attribute>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="6c0bb183-2457-4b62-8c16-d59f51ddcc9d" Name="4">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>4</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x INACTIVATE</Value>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="b6f8c598-c816-49ec-b8bd-2d9f1966b49c" Name="5">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>5</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x INACTIVATE</Value>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="e2afe6b5-f266-4a89-b7df-39763303c04f" Name="6">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>6</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x INACTIVATE</Value>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="886f3449-2687-4f52-8e51-07f237af76ff" Name="7">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>7</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x INACTIVATE</Value>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <!--This is the individual submodule info-->
+              <InternalElement ID="4788c621-9f5c-4604-83fa-09f22b958b7b" Name="8">
+                <!--channel-->
+                <Attribute Name="PositionNumber" AttributeDataType="xs:int">
+                  <!--channel number-->
+                  <Value>8</Value>
+                </Attribute>
+                <Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+                  <Value>GSD:GSDML-V2.34-IFM-AL1303-20181105.XML/SM/IDS_1 Port x INACTIVATE</Value>
+                </Attribute>
+                <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+              </InternalElement>
+              <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+            </InternalElement>
+            <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem"/>
+          </InternalElement>
+          <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Device"/>
+        </InternalElement>
+        <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceUserFolder"/>
+      </InternalElement>
+      <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/AutomationProject"/>
+      <InternalLink Name="7.0" RefPartnerSideA="46f78916-3bbc-495d-9ee4-4817b65d3950:LogicalEndPoint_Node" RefPartnerSideB="55249b03-9bf7-4d24-9609-6c57f1867e30:LogicalEndPoint_Subnet"/>
+      <InternalLink Name="8.0" RefPartnerSideA="64a60a89-6eae-43ad-9986-3ad4f6bbda2b:LogicalEndPoint_Interface" RefPartnerSideB="2eac91f3-a457-41e1-9787-38d7d705d8c0:LogicalEndPoint_IoSystem"/>
+      <InternalLink Name="5.0" RefPartnerSideA="54d24659-d0f5-4c60-a5c4-e5f53abcfbef:LogicalEndPoint_Node" RefPartnerSideB="55249b03-9bf7-4d24-9609-6c57f1867e30:LogicalEndPoint_Subnet"/>
+      <InternalLink Name="6.0" RefPartnerSideA="f7337061-6d9e-4e41-b4c3-ad2f6cd8ed4f:LogicalEndPoint_Interface" RefPartnerSideB="2eac91f3-a457-41e1-9787-38d7d705d8c0:LogicalEndPoint_IoSystem"/>
+      <InternalLink Name="3.0" RefPartnerSideA="08352959-6415-4dfb-96e7-0f6b963e5825:LogicalEndPoint_Node" RefPartnerSideB="55249b03-9bf7-4d24-9609-6c57f1867e30:LogicalEndPoint_Subnet"/>
+      <InternalLink Name="4.0" RefPartnerSideA="29f6f270-e6ed-4904-9136-07d5048bafa7:LogicalEndPoint_Interface" RefPartnerSideB="2eac91f3-a457-41e1-9787-38d7d705d8c0:LogicalEndPoint_IoSystem"/>
+      <InternalLink Name="1.0" RefPartnerSideA="44b0d04e-142e-446c-a42a-de12c97fb2e2:LogicalEndPoint_Node" RefPartnerSideB="55249b03-9bf7-4d24-9609-6c57f1867e30:LogicalEndPoint_Subnet"/>
+    </InternalElement>
+  </InstanceHierarchy>
+</CAEXFile>

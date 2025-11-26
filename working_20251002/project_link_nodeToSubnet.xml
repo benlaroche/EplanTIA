@@ -1,0 +1,1 @@
+<InternalLink Name="{{NODE LINK NUMBER}}" RefPartnerSideA="{{NODE UUID}}:LogicalEndPoint_Node" RefPartnerSideB="{{SUBNET UUID}}:LogicalEndPoint_Subnet" />

@@ -1,0 +1,7 @@
+<InternalElement ID="{{SUBNET UUID}}" Name="PN/IE_{{SUBNET NUMBER}}">
+    <Attribute Name="Type" AttributeDataType="xs:string">
+        <Value>Ethernet</Value>
+    </Attribute>
+    <ExternalInterface ID="{{NEW UUID}}" Name="LogicalEndPoint_Subnet" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
+    <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Subnet" />
+</InternalElement>

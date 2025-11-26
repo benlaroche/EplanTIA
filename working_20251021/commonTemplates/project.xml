@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CAEXFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" FileName="" SchemaVersion="2.15" xsi:noNamespaceSchemaLocation="CAEX_ClassModel_V2.15.xsd">
+	<AdditionalInformation AutomationMLVersion="2.0" />
+	<AdditionalInformation DocumentVersions="Recommendations">
+		<Document DocumentIdentifier="AR APC" Version="1.4.0" />
+	</AdditionalInformation>
+	<InstanceHierarchy Name="APC Sample Instance Hierarchy">
+		<InternalElement ID="{{NEW UUID}}" Name="">
+			<!-- @slot:SUBNETS-->
+			<InternalElement ID="{{NEW UUID}}" Name="CAEX IMPORT">
+				<!-- @slot:DEVICES-->
+				<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceUserFolder" />
+			</InternalElement>
+			<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/AutomationProject" />
+			<!-- @slot:LINKS-->
+		</InternalElement>
+	</InstanceHierarchy>
+</CAEXFile>

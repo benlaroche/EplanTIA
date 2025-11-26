@@ -1,0 +1,1 @@
+"{{DATA BLOCK NAME}}"(plcTag_input  := "{{INPUT PLC TAG NAME}}", plcTag_output => "{{OUTPUT PLC TAG NAME}}");

@@ -1,0 +1,76 @@
+<!--Device that gets inserted into the project template-->
+<InternalElement ID="{{NEW UUID}}" Name="{{STATION ID}}"> <!--station-->
+	<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+		<Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/D</Value>
+	</Attribute>
+	<InternalElement ID="{{NEW UUID}}" Name="Rack"> <!--rack-->
+		<Attribute Name="PositionNumber" AttributeDataType="xs:int"> <!--rack number-->
+			<Value>0</Value>
+		</Attribute>
+		<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+			<Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/R/V100_DAP</Value>
+		</Attribute>
+		<InternalElement ID="{{NEW UUID}}" Name="{{FULL DEVICE TAG}}"> <!--slot-->
+			<Attribute Name="PositionNumber" AttributeDataType="xs:int"> <!--slot number-->
+				<Value>0</Value>
+			</Attribute>
+			<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+				<Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/DAP/V100_DAP</Value>
+			</Attribute>
+			<InternalElement ID="{{INTERFACE UUID}}" Name="Interface"> <!--channel-->
+				<Attribute Name="Label" AttributeDataType="xs:string">
+					<Value>X1</Value>
+				</Attribute>
+				<Attribute Name="PositionNumber" AttributeDataType="xs:int"><!--channel number-->
+					<Value>1</Value>
+				</Attribute>
+				<Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+					<Value>true</Value>
+				</Attribute>
+				<ExternalInterface ID="{{NEW UUID}}" Name="LogicalEndPoint_Interface" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
+				<InternalElement ID="{{NODE UUID}}" Name="IE1">
+					<Attribute Name="SubnetMask" AttributeDataType="xs:string">
+						<Value>255.255.255.0</Value>
+					</Attribute>
+					<Attribute Name="IpProtocolSelection" AttributeDataType="xs:string">
+						<Value>Project</Value>
+					</Attribute>
+					<Attribute Name="Type" AttributeDataType="xs:string">
+						<Value>Ethernet</Value>
+					</Attribute>
+					<Attribute Name="NetworkAddress" AttributeDataType="xs:string">
+						<Value/>
+					</Attribute>
+					<ExternalInterface ID="{{NEW UUID}}" Name="LogicalEndPoint_Node" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
+					<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Node" />
+					<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationEthernetRoleClassLib/NodeEthernet" />
+				</InternalElement>
+				<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/CommunicationInterface" />
+			</InternalElement>
+			<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+		</InternalElement>
+		<InternalElement ID="{{NEW UUID}}" Name="ST1 + 8 PD_1"> <!--slot-->
+			<Attribute Name="PositionNumber" AttributeDataType="xs:int"><!--slot number-->
+				<Value>1</Value>
+			</Attribute>
+			<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+				<Value>GSD:GSDML-V2.2-VACON-VACON100-20150303.XML/M/IDM_PROFIDRIVE_STD1_PLUS_8PD</Value>
+			</Attribute>
+			<InternalElement ID="{{NEW UUID}}" Name="ST1 + 8 PD"> <!--channel-->
+				<Attribute Name="PositionNumber" AttributeDataType="xs:int"><!--channel number-->
+					<Value>0</Value>
+				</Attribute>
+				<Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+					<Value>true</Value>
+				</Attribute>
+
+				<!-- @slot:ADDRESS-->
+
+				<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+			</InternalElement>
+			<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+		</InternalElement>
+		<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+	</InternalElement>
+	<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Device" />
+</InternalElement>

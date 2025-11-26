@@ -1,0 +1,6 @@
+<InternalElement ID="{{NEW UUID}}" Name="{{STATION ID}}">
+
+    <!-- @slot:PLC_TAGS-->
+
+    <SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/TagTable" />
+</InternalElement>

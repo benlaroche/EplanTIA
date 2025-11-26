@@ -1,0 +1,79 @@
+<!--Device that gets inserted into the project template-->
+<InternalElement ID="{{NEW UUID}}" Name="{{STATION ID}}">
+	<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+		<Value>GSD:GSDML-V2.32-KROHNE-IFC300-20170801.XML/D</Value>
+	</Attribute>
+	<InternalElement ID="{{NEW UUID}}" Name="Rack">
+		<Attribute Name="PositionNumber" AttributeDataType="xs:int">
+			<Value>0</Value>
+		</Attribute>
+		<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+			<Value>GSD:GSDML-V2.32-KROHNE-IFC300-20170801.XML/R/DAP 1</Value>
+		</Attribute>
+		<InternalElement ID="{{NEW UUID}}" Name="{{STATION ID}}">
+			<Attribute Name="PositionNumber" AttributeDataType="xs:int">
+				<Value>0</Value>
+			</Attribute>
+			<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+				<Value>GSD:GSDML-V2.32-KROHNE-IFC300-20170801.XML/DAP/DAP 1</Value>
+			</Attribute>
+			<InternalElement ID="{{INTERFACE UUID}}" Name="PN-IO">
+				<Attribute Name="Label" AttributeDataType="xs:string">
+					<Value>X1</Value>
+				</Attribute>
+				<Attribute Name="PositionNumber" AttributeDataType="xs:int">
+					<Value>1</Value>
+				</Attribute>
+				<Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+					<Value>true</Value>
+				</Attribute>
+				<ExternalInterface ID="{{NEW UUID}}" Name="LogicalEndPoint_Interface" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
+				<InternalElement ID="{{NODE UUID}}" Name="IE1">
+					<Attribute Name="SubnetMask" AttributeDataType="xs:string">
+						<Value>255.255.255.0</Value>
+					</Attribute>
+					<Attribute Name="IpProtocolSelection" AttributeDataType="xs:string">
+						<Value>Project</Value>
+					</Attribute>
+					<Attribute Name="Type" AttributeDataType="xs:string">
+						<Value>Ethernet</Value>
+					</Attribute>
+					<Attribute Name="NetworkAddress" AttributeDataType="xs:string">
+						<Value/>
+					</Attribute>
+					<ExternalInterface ID="{{NEW UUID}}" Name="LogicalEndPoint_Node" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
+					<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Node" />
+					<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationEthernetRoleClassLib/NodeEthernet" />
+				</InternalElement>
+				<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/CommunicationInterface" />
+			</InternalElement>
+			<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+		</InternalElement>
+		<InternalElement ID="{{NEW UUID}}" Name="Sensors_1">
+			<Attribute Name="PositionNumber" AttributeDataType="xs:int">
+				<Value>1</Value>
+			</Attribute>
+			<Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+				<Value>true</Value>
+			</Attribute>
+			<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+				<Value>GSD:GSDML-V2.32-KROHNE-IFC300-20170801.XML/DAP/DAP 1#BUILTIN</Value>
+			</Attribute>
+			<InternalElement ID="{{NEW UUID}}" Name="Sensor Data">
+				<Attribute Name="PositionNumber" AttributeDataType="xs:int">
+					<Value>0</Value>
+				</Attribute>
+				<Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+					<Value>true</Value>
+				</Attribute>
+
+				<!-- @slot:ADDRESS-->
+
+				<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+			</InternalElement>
+			<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+		</InternalElement>
+		<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+	</InternalElement>
+		<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/Device" />
+</InternalElement>

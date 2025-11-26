@@ -1,0 +1,26 @@
+<!--PLC tag address information that gets inserted into devices and device with modules built in-->
+<Attribute Name="Address">
+	<RefSemantic CorrespondingAttributePath="OrderedListType" />
+	<Attribute Name="1">
+		<Attribute Name="StartAddress" AttributeDataType="xs:int">
+			<Value>{{INPUT ADDRESS}}</Value>
+		</Attribute>
+		<Attribute Name="Length" AttributeDataType="xs:int">
+			<Value>{{INPUT ADDRESS LENGTH}}</Value>
+		</Attribute>
+		<Attribute Name="IoType" AttributeDataType="xs:string">
+			<Value>Input</Value>
+		</Attribute>
+	</Attribute>
+	<Attribute Name="2">
+		<Attribute Name="StartAddress" AttributeDataType="xs:int">
+			<Value>{{OUTPUT ADDRESS}}</Value>
+		</Attribute>
+		<Attribute Name="Length" AttributeDataType="xs:int">
+			<Value>{{OUTPUT ADDRESS LENGTH}}</Value>
+		</Attribute>
+		<Attribute Name="IoType" AttributeDataType="xs:string">
+			<Value>Output</Value>
+		</Attribute>
+	</Attribute>
+</Attribute>

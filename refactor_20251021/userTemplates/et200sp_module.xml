@@ -1,0 +1,21 @@
+<!--Device that gets inserted into the et200sp template modules-->
+<InternalElement ID="{{NEW UUID}}" Name="{{FULL DEVICE TAG}}"> <!--slot-->
+	<Attribute Name="PositionNumber" AttributeDataType="xs:int"> <!--slot number-->
+		<Value>{{SLOT NUMBER}}</Value>
+	</Attribute>
+	<Attribute Name="TypeIdentifier" AttributeDataType="xs:string">
+		<Value>OrderNumber:{{TYPE IDENTIFIER}}</Value>
+	</Attribute>
+	<InternalElement ID="{{NEW UUID}}" Name="{{FULL DEVICE TAG}}"><!--channel-->
+		<Attribute Name="PositionNumber" AttributeDataType="xs:int"><!--channel number-->
+			<Value>1</Value>
+		</Attribute>
+		<Attribute Name="BuiltIn" AttributeDataType="xs:boolean">
+			<Value>true</Value>
+		</Attribute>
+		<!-- @slot:ADDRESS-->
+
+		<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+	</InternalElement>
+	<SupportedRoleClass RefRoleClassPath="AutomationProjectConfigurationRoleClassLib/DeviceItem" />
+</InternalElement>

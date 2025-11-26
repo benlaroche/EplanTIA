@@ -1,0 +1,2845 @@
+ORGANIZATION_BLOCK "CAEX_IMPORT"
+TITLE = "CAEX IMPORT"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+
+
+// STATION: ===++SIT+INFD-BF1
+"FT-50001 Biosolids Pipe Flow Meter"(plcTag_input  := "===++SIT+INFD-BF1_IN", plcTag_output => "===++SIT+INFD-BF1_OUT");
+
+// STATION: ===++SIT+INFD-KZ1
+"FT-50008 Hopper Dillution Water Flow Meter"(plcTag_input  := "===++SIT+INFD-KZ1_2_IN");
+"LSL-50001 Infeed Hopper Low Level"(plcTag_input  := "===++SIT+INFD-KZ1_3_IN");
+"LSH-50001 Infeed Hopper High Level"(plcTag_input  := "===++SIT+INFD-KZ1_4_IN");
+"YIS-50001 Biosolids Pipe Ruptured disk Sensor"(plcTag_input  := "===++SIT+INFD-KZ1_5_IN"); // software configuration required: SED.ZOK.RDI
+"TT-50001A Biosolids Pipe Temperature A"(plcTag_input  := "===++SIT+INFD-KZ1_6_IN");
+"PT-50001A Biosolids Pipe Pressure A"(plcTag_input  := "===++SIT+INFD-KZ1_7_IN");
+"TT-50001A Biosolids Pipe Temperature B"(plcTag_input  := "===++SIT+INFD-KZ1_8_IN");
+
+// STATION: ===++SIT+INFD-KZ2
+"PT-50001B Biosolids Pipe Pressure B"(plcTag_input  := "===++SIT+INFD-KZ2_1_IN");
+"TT-50005A Preheater cold side Inlet Temperature"(plcTag_input  := "===++SIT+INFD-KZ2_2_IN");
+"PT-50006A Preheater cold Side Inlet Pressure"(plcTag_input  := "===++SIT+INFD-KZ2_3_IN");
+"TT-50005B Preheater cold side Outlet Temperature"(plcTag_input  := "===++SIT+INFD-KZ2_4_IN");
+"PT-50006B Preheater cold Side Outlet Pressure"(plcTag_input  := "===++SIT+INFD-KZ2_5_IN");
+"FT-50002 Preheater Hot side water Flow Meter"(plcTag_input  := "===++SIT+INFD-KZ2_6_IN");
+"TT-50002C Immersion Heater A Outlet Temperature"(plcTag_input  := "===++SIT+INFD-KZ2_7_IN");
+"TT-50003A Preheater Hot Side Inlet Temperature"(plcTag_input  := "===++SIT+INFD-KZ2_8_IN");
+
+// STATION: ===++SIT+INFD-KZ3
+"TT-50003B Preheater Hot Side Outlet Temperature"(plcTag_input  := "===++SIT+INFD-KZ3_1_IN");
+"PT-50004A Preheater Hot Side Inlet Pressure"(plcTag_input  := "===++SIT+INFD-KZ3_2_IN");
+"TT-50003B Preheater Hot Side Outlet Temperature_2.0"(plcTag_input  := "===++SIT+INFD-KZ3_3_IN");
+"XV-50008 Mixing Hopper Dilution Water Valve Control Signal"(plcTag_input  := "===++SIT+INFD-KZ3_4_IN", plcTag_output => "===++SIT+INFD-KZ3_4_OUT"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"XV-50008 Mixing Hopper Dilution Water Valve Feedback"(plcTag_input  := "===++SIT+INFD-KZ3_5_IN"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+
+// STATION: ===++SIT+INFD-KZ4
+"AT-50001A Hydrogen Sulfide Gas Sensor"(plcTag_input  := "===++SIT+INFD-KZ4_1_IN");
+"AT-50001B Ammonia Gas Sensor"(plcTag_input  := "===++SIT+INFD-KZ4_2_IN");
+
+// STATION: ===++SIT+INFD-TA4
+"SZ-50007A Feed Tank Mixer A VFD"(plcTag_input  := "===++SIT+INFD-TA4_IN", plcTag_output => "===++SIT+INFD-TA4_OUT");
+
+// STATION: ===++SIT+INFD-TA5
+"SZ-50007B Feed Tank Mixer B VFD"(plcTag_input  := "===++SIT+INFD-TA5_IN", plcTag_output => "===++SIT+INFD-TA5_OUT");
+
+// STATION: ===++SIT+INFD-TA6
+"SZ-50007C Feed Tank Mixer C VFD"(plcTag_input  := "===++SIT+INFD-TA6_IN", plcTag_output => "===++SIT+INFD-TA6_OUT");
+
+// STATION: ===++SIT+INFD-TA7
+"SZ-50001 Biosolids Feed Pump VFD"(plcTag_input  := "===++SIT+INFD-TA7_IN", plcTag_output => "===++SIT+INFD-TA7_OUT");
+
+// STATION: ===++SIT+INFD.LVN1-KZ1
+"JZ-50002A Immersion Tank Heater A SCR"(plcTag_input  := "===++SIT+INFD.LVN1-KZ2_0_IN"); // software configuration required: SED.WAT. DC23-48S0-H000 // hardware configuration required: Activated
+"JZ-50002B Immersion Tank Heater B SCR"(plcTag_input  := "===++SIT+INFD.LVN1-KZ2_1_IN"); // software configuration required: SED.WAT. DC23-48S0-H000 // hardware configuration required: Activated
+"SZ-50002 Hot Water Loop Pump Running Feedback"(plcTag_input  := "===++SIT+INFD.LVN1-KZ2_2_IN"); // software configuration required: SED.ACA.ACSN100-AE-F // hardware configuration required: Activated
+"JZ-50002A Immersion Tank Heater A Contactor"(plcTag_output => "===++SIT+INFD.LVN1-KZ3_0_OUT"); // software configuration required: SED.SIE.3RT2038-3SB30 // hardware configuration required: Activated
+"JZ-50002B Immersion Tank Heater B Contactor"(plcTag_output => "===++SIT+INFD.LVN1-KZ3_1_OUT"); // software configuration required: SED.SIE.3RT2038-3SB30 // hardware configuration required: Activated
+"SZ-50002 Hot Water Loop Pump Contactor"(plcTag_output => "===++SIT+INFD.LVN1-KZ3_2_OUT"); // software configuration required: SED.ETN.XTCE018C10TD // hardware configuration required: Activated
+"AAH-50001 Gas Alarm"(plcTag_output => "===++SIT+INFD.LVN1-KZ3_3_OUT"); // software configuration required: SED.WRM.46111070 // hardware configuration required: Activated
+"JZ-50002A Immersion Tank Heater A SCR_2.0"(plcTag_output => "===++SIT+INFD.LVN1-KZ5_0_OUT"); // software configuration required: SED.WAT. DC23-48S0-H000 // hardware configuration required: 4..20 mA Current
+"JZ-50002B Immersion Tank Heater B SCR_2.0"(plcTag_output => "===++SIT+INFD.LVN1-KZ5_1_OUT"); // software configuration required: SED.WAT. DC23-48S0-H000 // hardware configuration required: 4..20 mA Current
+
+// STATION: ===++SIT+SDR-KZ1
+"TT-01003A Blower Outlet Temperture"(plcTag_input  := "===++SIT+SDR-KZ1_2_IN");
+"AT-01001A Blower Discharge O2 Transmitter"(plcTag_input  := "===++SIT+SDR-KZ1_3_IN");
+"TT-01008 Superheater Outlet Temperature"(plcTag_input  := "===++SIT+SDR-KZ1_5_IN");
+
+// STATION: ===++SIT+SDR-KZ2
+"TT-01007 SDR Outlet Steam Temperature"(plcTag_input  := "===++SIT+SDR-KZ2_1_IN");
+"AT-01006 Moisture Meter"(plcTag_input  := "===++SIT+SDR-KZ2_2_IN"); // software configuration required: none
+"ZV-01002 Steam Discharge Valve MOD Control Signal"(plcTag_input  := "===++SIT+SDR-KZ2_3_IN", plcTag_output => "===++SIT+SDR-KZ2_3_OUT"); // software configuration required: none
+"ZV-01002 Steam Discharge Valve MOD Position Feedback"(plcTag_input  := "===++SIT+SDR-KZ2_4_IN"); // software configuration required: none
+"ZV-01014 Steam Inlet Valve MOD Control Signal"(plcTag_input  := "===++SIT+SDR-KZ2_5_IN", plcTag_output => "===++SIT+SDR-KZ2_5_OUT"); // software configuration required: none
+"ZV-01014 Steam Inlet Valve MOD Position Feedback"(plcTag_input  := "===++SIT+SDR-KZ2_6_IN"); // software configuration required: none
+
+// STATION: ===++SIT+SDR-KZ3
+"XV-01004B Condenser Selector Valve Control Signal"(plcTag_input  := "===++SIT+SDR-KZ3_1_IN", plcTag_output => "===++SIT+SDR-KZ3_1_OUT"); // software configuration required: SED.BON.8P0178-3-M12-FO
+"XV-01004B Condenser Selector Valve Closed Feedback"(plcTag_input  := "===++SIT+SDR-KZ3_2_IN"); // software configuration required: SED.BON.8P0178-3-M12-FO
+"XV-01004A Vacor Bleed Selector Valve Control Signal"(plcTag_input  := "===++SIT+SDR-KZ3_3_IN", plcTag_output => "===++SIT+SDR-KZ3_3_OUT"); // software configuration required: SED.BON.8P0178-3-M12-FO
+"XV-01004A Vacor Bleed Selector Valve Closed Feedback"(plcTag_input  := "===++SIT+SDR-KZ3_4_IN"); // software configuration required: SED.BON.8P0178-3-M12-FO
+"TT-01018 Discharge Knifegate Temperature"(plcTag_input  := "===++SIT+SDR-KZ3_5_IN");
+"TT-01017 Bottom Dust Collector Temperature"(plcTag_input  := "===++SIT+SDR-KZ3_6_IN");
+"XV-01016A Infeed Knifegate A Valve"(plcTag_input  := "===++SIT+SDR-KZ3_7_IN", plcTag_output => "===++SIT+SDR-KZ3_7_OUT"); // software configuration required: none
+"ZSC-01016A Infeed Knifegate A Valve Closed Feedback"(plcTag_input  := "===++SIT+SDR-KZ3_8_IN"); // software configuration required: SED.IFM.IGS278
+
+// STATION: ===++SIT+SDR-KZ4
+"TT-01003B Steam Condenser Discharge Temperature"(plcTag_input  := "===++SIT+SDR-KZ4_1_IN");
+"XV-01016B Infeed Knifegate B Valve"(plcTag_input  := "===++SIT+SDR-KZ4_2_IN", plcTag_output => "===++SIT+SDR-KZ4_2_OUT"); // software configuration required: none
+"ZSC-01016B Infeed Knifegate B Valve Closed Feedback"(plcTag_input  := "===++SIT+SDR-KZ4_3_IN"); // software configuration required: SED.IFM.IGS278
+"XV-01018A Discharge Knifegate A Valve"(plcTag_input  := "===++SIT+SDR-KZ4_4_IN", plcTag_output => "===++SIT+SDR-KZ4_4_OUT"); // software configuration required: none
+"ZSC-01018A Discharge Knifegate A Valve Closed Feedback"(plcTag_input  := "===++SIT+SDR-KZ4_5_IN"); // software configuration required: SED.IFM.IGS278
+"XV-01018B Discharge Knifegate B Valve"(plcTag_input  := "===++SIT+SDR-KZ4_6_IN", plcTag_output => "===++SIT+SDR-KZ4_6_OUT"); // software configuration required: none
+"ZSC-01018B Discharge Knifegate B Valve Closed Feedback"(plcTag_input  := "===++SIT+SDR-KZ4_7_IN"); // software configuration required: SED.IFM.IGS278
+
+// STATION: ===++SIT+SDR-KZ5
+"XV-01017A Cyclone Discharge Valve A Control Signal"(plcTag_input  := "===++SIT+SDR-KZ5_1_IN", plcTag_output => "===++SIT+SDR-KZ5_1_OUT"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"XV-01017A Cyclone Discharge Valve A Position Feedback"(plcTag_input  := "===++SIT+SDR-KZ5_2_IN"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"XV-01017B Cyclone Discharge Valve B Control Signal"(plcTag_input  := "===++SIT+SDR-KZ5_3_IN", plcTag_output => "===++SIT+SDR-KZ5_3_OUT"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"XV-01017B Cyclone Discharge Valve B Position Feedback"(plcTag_input  := "===++SIT+SDR-KZ5_4_IN"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"AT-01001B Blower Discharge O2 Transmitter"(plcTag_input  := "===++SIT+SDR-KZ5_5_IN");
+"AT-01001C Blower Discharge O2 Transmitter"(plcTag_input  := "===++SIT+SDR-KZ5_6_IN");
+
+// STATION: ===++SIT+SDR-TA1
+"SZ-01005 Blower VFD"(plcTag_input  := "===++SIT+SDR-TA1_IN", plcTag_output => "===++SIT+SDR-TA1_OUT");
+
+// STATION: ===++SIT+SDR-TA2
+"SZ-01015A SDR Auger A VFD"(plcTag_input  := "===++SIT+SDR-TA2_IN", plcTag_output => "===++SIT+SDR-TA2_OUT");
+
+// STATION: ===++SIT+SDR-TA3
+"SZ-01015B Auger B VFD"(plcTag_input  := "===++SIT+SDR-TA3_IN", plcTag_output => "===++SIT+SDR-TA3_OUT");
+
+// STATION: ===++SIT+SDR-TA4
+"SZ-01019 Secondary Dryer Exit Belt VFD"(plcTag_input  := "===++SIT+SDR-TA4_IN", plcTag_output => "===++SIT+SDR-TA4_OUT");
+
+// STATION: ===++SIT+SDR-TA5
+"SZ-01003 Condenser VFD"(plcTag_input  := "===++SIT+SDR-TA5_IN", plcTag_output => "===++SIT+SDR-TA5_OUT");
+
+// STATION: ===++SIT+SDR.LVN1-KZ1
+"JZ-01008 Super Heater SCR"(plcTag_input  := "===++SIT+SDR.LVN1-KZ2_0_IN"); // software configuration required: SED.WAT. DC23-48S0-H000 // hardware configuration required: Activated
+"JZ-01012 Top Auger Heat SCR"(plcTag_input  := "===++SIT+SDR.LVN1-KZ2_1_IN"); // software configuration required: SED.WAT. DC23-24S0-H000 // hardware configuration required: Activated
+"JZ-01013 Bottom Auger Heat SCR"(plcTag_input  := "===++SIT+SDR.LVN1-KZ2_2_IN"); // software configuration required: SED.WAT. DC23-24S0-H000 // hardware configuration required: Activated
+"TT-01012 Auger Top Side Temperature"(plcTag_input  := "===++SIT+SDR.LVN1-KZ2_3_IN"); // software configuration required: SED.AUB.SYL-2LX2(SYLLl42) // hardware configuration required: Activated
+"XV-01018A KH5 Relay"(plcTag_output => "===++SIT+SDR.LVN1-KZ4_1_OUT"); // software configuration required: SED.PXC.2966171
+"XV-01018B KH6 Relay"(plcTag_output => "===++SIT+SDR.LVN1-KZ4_2_OUT"); // software configuration required: SED.PXC.2966171
+"XV-01017A KH7 Relay"(plcTag_output => "===++SIT+SDR.LVN1-KZ4_3_OUT"); // software configuration required: SED.PXC.2966171
+"XV-01017B KH8 Relay"(plcTag_output => "===++SIT+SDR.LVN1-KZ4_4_OUT"); // software configuration required: SED.PXC.2966171
+"TT-01008A Superheater Inlet Temperature"(plcTag_output => "===++SIT+SDR.LVN1-KZ5_1_OUT"); // software configuration required: SED.AUB.SYL-2LX2(SYLLl42)
+"TT-01012 Auger Top Side Temperature_2.0"(plcTag_output => "===++SIT+SDR.LVN1-KZ5_2_OUT"); // software configuration required: SED.AUB.SYL-2LX2(SYLLl42)
+"TT-01013 Auger Bottom Side Temperature"(plcTag_output => "===++SIT+SDR.LVN1-KZ5_3_OUT"); // software configuration required: SED.AUB.SYL-2LX2(SYLLl42)
+
+// STATION: ===CSF++VTR+FLD-TA1
+"SZ-01018 Condensate Reservoir Pump VFD"(plcTag_input  := "===CSF++VTR+FLD-TA1_IN", plcTag_output => "===CSF++VTR+FLD-TA1_OUT");
+
+// STATION: ===CSF++VTR+FLD-TA2
+"SZ-01023 Condensate Stripping Tower Sump Pump VFD"(plcTag_input  := "===CSF++VTR+FLD-TA2_IN", plcTag_output => "===CSF++VTR+FLD-TA2_OUT");
+
+// STATION: ===CSF++VTR+FLD-TA3
+"SZ-01017 Desuperheating Pump VFD"(plcTag_input  := "===CSF++VTR+FLD-TA3_IN", plcTag_output => "===CSF++VTR+FLD-TA3_OUT");
+
+// STATION: ===MVRF++VTR+FLD-TA1
+"SZ-01012 Sludge Steam Blower VFD"(plcTag_input  := "===MVRF++VTR+FLD-TA1_IN", plcTag_output => "===MVRF++VTR+FLD-TA1_OUT");
+
+// STATION: ===MVRF++VTR+FLD-TA2
+"SZ-01002 Spindle Drive VFD"(plcTag_input  := "===MVRF++VTR+FLD-TA2_IN", plcTag_output => "===MVRF++VTR+FLD-TA2_OUT");
+
+// STATION: ===MVRF++VTR+FLD-TA3
+"SZ-01008 Direct Application Pump VFD"(plcTag_input  := "===MVRF++VTR+FLD-TA3_IN", plcTag_output => "===MVRF++VTR+FLD-TA3_OUT");
+
+// STATION: ===MVRF++VTR+FLD-TA4
+"SZ-01001B Sludge Leveling Pump B VFD"(plcTag_input  := "===MVRF++VTR+FLD-TA4_IN", plcTag_output => "===MVRF++VTR+FLD-TA4_OUT");
+
+// STATION: ===MVRF++VTR+FLD-TA5
+"SZ-01001A Sludge Leveling Pump A VFD"(plcTag_input  := "===MVRF++VTR+FLD-TA5_IN", plcTag_output => "===MVRF++VTR+FLD-TA5_OUT");
+
+// STATION: ===MVRF++VTR+FLD-TA6
+"SZ-01009 Varcor Dry Solids Auger VFD"(plcTag_input  := "===MVRF++VTR+FLD-TA6_IN", plcTag_output => "===MVRF++VTR+FLD-TA6_OUT");
+
+// STATION: ===PCD++VTR+FLD-KZ1
+"ZV-01023 Condensate Stripping Tower Sump Pump Outlet Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ1_5_IN", plcTag_output => "===PCD++VTR+FLD-KZ1_5_OUT"); // software configuration required: SED.BON.8P0178-3/4-LS2-M12-FC
+"XV-01017 Desuperheating Pump Outlet Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ1_6_IN", plcTag_output => "===PCD++VTR+FLD-KZ1_6_OUT"); // software configuration required: SED.IFM.E11431
+"AT-01002A H2S Sensor"(plcTag_input  := "===PCD++VTR+FLD-KZ1_7_IN");
+"AT-01002B NH3 Sensor"(plcTag_input  := "===PCD++VTR+FLD-KZ1_8_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ10
+"PT-01006A Spindle Outlet Valve Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ10_1_IN");
+"PT-01006B Spindle Outlet Valve Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ10_2_IN");
+"XV-01006 Spindle Outlet Valve Bypass Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ10_3_IN", plcTag_output => "===PCD++VTR+FLD-KZ10_3_OUT"); // software configuration required: SED.BON.8P0178-1/2-LS2-M12-FC
+"PT-71001 Compressed Air Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ10_4_IN");
+"PT-01033 Scraper Air Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ10_5_IN");
+"XC-01034A Dryer Scraper Engage Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ10_6_IN", plcTag_output => "===PCD++VTR+FLD-KZ10_6_OUT"); // software configuration required: SED.IFM.E11431
+"XC-01034B Dryer Scraper Retract Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ10_7_IN", plcTag_output => "===PCD++VTR+FLD-KZ10_7_OUT"); // software configuration required: SED.IFM.E11431
+
+// STATION: ===PCD++VTR+FLD-KZ11
+"PT-70001 Cooling Water Regulated Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ11_1_IN");
+"PT-70003A Cooling Water Pump Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ11_2_IN");
+"PT-70003B Cooling Water Pump Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ11_3_IN");
+"TT-70002A Cooling Water Heat Sink Inlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ11_4_IN");
+"TT-70002B Cooling Water Heat Sink Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ11_5_IN");
+"XV-70002 Cooling Water Purge Auto Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ11_6_IN", plcTag_output => "===PCD++VTR+FLD-KZ11_6_OUT"); // software configuration required: SED.BON.8P0178-1-LS2-M12-FC
+
+// STATION: ===PCD++VTR+FLD-KZ12
+"ZV-01010 Compressor Bypass Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ12_1_IN", plcTag_output => "===PCD++VTR+FLD-KZ12_1_OUT"); // software configuration required: SED.BON.8P0178-1-LS2-M12-FC
+"PT-01010 Dryer Vapor Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ12_2_IN");
+"PT-01003B Spindle Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ12_3_IN");
+"TT-01005 Spindle Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ12_4_IN");
+"TT-01010 Dryer Vapor Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ12_5_IN");
+"LSH-01007 Dryer HI Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ12_6_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ13
+"TT-01039 Dryer Back door bath Temperature 1"(plcTag_input  := "===PCD++VTR+FLD-KZ13_1_IN");
+"TT-01038 Dryer Back door bath Temperature 2"(plcTag_input  := "===PCD++VTR+FLD-KZ13_2_IN");
+"TT-01037 Dryer Back door bath Temperature 3"(plcTag_input  := "===PCD++VTR+FLD-KZ13_3_IN");
+"TT-01036 Dryer Back door bath Temperature 4"(plcTag_input  := "===PCD++VTR+FLD-KZ13_4_IN");
+"PT-01007A Dryer Bath Level Pressure 1"(plcTag_input  := "===PCD++VTR+FLD-KZ13_5_IN");
+"PT-01007B Dryer Bath Level Pressure 2"(plcTag_input  := "===PCD++VTR+FLD-KZ13_6_IN");
+"XV-01007 Dryer Level Sensor Flush Valve Control Signal"(plcTag_input  := "===PCD++VTR+FLD-KZ13_7_IN", plcTag_output => "===PCD++VTR+FLD-KZ13_7_OUT"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"XV-01007 Dryer Level Sensor Flush Valve Position Feedback"(plcTag_input  := "===PCD++VTR+FLD-KZ13_8_IN"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+
+// STATION: ===PCD++VTR+FLD-KZ14
+"LSL-01011 PRS Low level"(plcTag_input  := "===PCD++VTR+FLD-KZ14_1_IN");
+"LSH-01011 PRS High level"(plcTag_input  := "===PCD++VTR+FLD-KZ14_2_IN");
+"XC-01011 PRS Level valve Control Signal"(plcTag_input  := "===PCD++VTR+FLD-KZ14_3_IN", plcTag_output => "===PCD++VTR+FLD-KZ14_3_OUT"); // software configuration required: none
+"XC-01011 PRS Level valve Position Feedback"(plcTag_input  := "===PCD++VTR+FLD-KZ14_4_IN"); // software configuration required: none
+"TT-01035 Blowdown Tower Vapor temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ14_5_IN");
+"AT-01001A H2S Sensor"(plcTag_input  := "===PCD++VTR+FLD-KZ14_6_IN");
+"AT-01001B NH3 Sensor"(plcTag_input  := "===PCD++VTR+FLD-KZ14_7_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ15
+"ZV-01023 Stripping Tower Water Makeup Valve Control Signal"(plcTag_input  := "===PCD++VTR+FLD-KZ15_1_IN", plcTag_output => "===PCD++VTR+FLD-KZ15_1_OUT"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"ZV-01023 Stripping Tower Water Makeup Valve Position Feedback"(plcTag_input  := "===PCD++VTR+FLD-KZ15_2_IN"); // software configuration required: SED.BRY.150250-11000SSJR-NN
+"PT-01025 Stripping Tower Discharge Pump Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ15_3_IN");
+"PT-01032B Condensate Reservoir Strainer Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ15_5_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ2
+"PT-01001 Fresh Water Supply Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ2_4_IN");
+"PT-01008A Direct Application Pump Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ2_5_IN");
+"PT-01008B Direct Application Pump Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ2_6_IN");
+"TT-01019 Direct Application Pump Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ2_7_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ3
+"PT-01015 DA Pump Seal Flush Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ3_7_IN");
+"TT-01015 DA Pump Seal Flush Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ3_8_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ4
+"PT-01030A Distillate Condenser Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ4_1_IN");
+"PT-01030B Distillate Condenser Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ4_2_IN");
+"TT-01030A Distillate Condenser Inlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ4_3_IN");
+"TT-01030B Distillate Condenser Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ4_4_IN");
+"LSH-01031 Distillate Phase Seperator HI Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ4_5_IN");
+"LSL-01031 Distillate Phase Seperator LO Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ4_6_IN");
+"XV-01031 Distillate Phase Separator Drain Auto Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ4_7_IN", plcTag_output => "===PCD++VTR+FLD-KZ4_7_OUT"); // software configuration required: SED.BON.8P0178-1-LS2-M12-FC
+
+// STATION: ===PCD++VTR+FLD-KZ5
+"PT-01013 Sludge Steam Blower Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ5_1_IN");
+"PT-01012 Sludge Steam Blower Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ5_2_IN");
+"TT-01014 Sludge Steam Blower Inlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ5_3_IN");
+"TT-01016 Sludge Steam Blower Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ5_4_IN");
+"TT-01036 Condensate Stripping Tower Sump Heater Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ5_5_IN");
+"LSH-01023 Condensate Stripping Tower Sump HI Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ5_6_IN");
+"LSL-01023 Condensate Stripping Tower Sump LO Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ5_7_IN");
+"LT-01023 Condensate Stripping Tower Sump Level Sensor"(plcTag_input  := "===PCD++VTR+FLD-KZ5_8_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ6
+"PT-01028B Condensate Stripping Tower Top Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ6_1_IN");
+"PT-01028A Condensate Stripping Tower Bottom Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ6_2_IN");
+"LSH-01018 Condensate Reservoir HI Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ6_3_IN");
+"LSL-01018 Condensate Reservoir LO Level Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ6_4_IN");
+"LT-01018 Condensate Reservoir Level Sensor"(plcTag_input  := "===PCD++VTR+FLD-KZ6_5_IN");
+"TT-01035 Condensate Reservoir Heater Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ6_6_IN");
+"XV-01007B Dryer Drain Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ6_7_IN", plcTag_output => "===PCD++VTR+FLD-KZ6_7_OUT"); // software configuration required: SED.BON.8P0178-2-LS2-M12-FC
+"ZV-01001 Condensate Reservoir Fill Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ6_8_IN", plcTag_output => "===PCD++VTR+FLD-KZ6_8_OUT"); // software configuration required: SED.BON.8P0178-1-LS2-M12-FC
+
+// STATION: ===PCD++VTR+FLD-KZ7
+"PT-01020 Condensate Reservoir Pump Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ7_1_IN");
+"PT-01005 Condensate Reservoir Pump Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ7_2_IN");
+"TT-01021 Condensate Reservoir Pump Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ7_3_IN");
+"PT-01008C Upper DA Manifold Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ7_4_IN");
+"ZS-01002 Dryer Spindle Position Limit Switch"(plcTag_input  := "===PCD++VTR+FLD-KZ7_6_IN"); // software configuration required: SED.HYW.NGCPA00NX01A1A
+"PT-01003A Spindle Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ7_7_IN");
+"TT-01004 Spindle Inlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ7_8_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ8
+"PT-01017A Desuperheating Pump Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ8_1_IN");
+"PT-01025 Condensate Stripping Tower Sump Pump Inlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ8_2_IN");
+"PT-01026 Condensate Stripping Tower Sump Pump Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ8_3_IN");
+"TT-01026 Condensate Stripping Tower Sump Pump Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ8_4_IN");
+"PT-0103A Condensate Cooler Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ8_5_IN");
+"TT-0103A Condensate Cooler Outlet Temperature"(plcTag_input  := "===PCD++VTR+FLD-KZ8_6_IN");
+"PT-01017B Desuperheating Pump Outlet Pressure"(plcTag_input  := "===PCD++VTR+FLD-KZ8_7_IN");
+
+// STATION: ===PCD++VTR+FLD-KZ9
+"PT-01007A Dryer Level Pressure A"(plcTag_input  := "===PCD++VTR+FLD-KZ9_1_IN");
+"PT-01007B Dryer Level Pressure B"(plcTag_input  := "===PCD++VTR+FLD-KZ9_2_IN");
+"XC-01040A Grease Pump Air Valve"(plcTag_input  := "===PCD++VTR+FLD-KZ9_6_IN", plcTag_output => "===PCD++VTR+FLD-KZ9_6_OUT"); // software configuration required: SED.IFM.E11431
+
+// STATION: ===PCD++VTR+MCP-KZ4
+"ZV-01006 Spindle Outlet Valve"(plcTag_output => "===PCD++VTR+MCP-KZ10_0_OUT"); // software configuration required: SED.WNC.58N-48050FFMSFT8-49RH0-THNF-A-0-B // hardware configuration required: Spare
+"PCV-01033 Scraper Auto Pressure Regulator"(plcTag_output => "===PCD++VTR+MCP-KZ10_1_OUT"); // hardware configuration required: Spare
+"FT-01012 Sludge Steam Blower Outlet Flow Transmitter"(plcTag_input  := "===PCD++VTR+MCP-KZ11_0_IN"); // software configuration required: SED.PNM.mv80-VTP-085600-R(25)-DD-DC4-1AH-HT-P5 // hardware configuration required: 4..20 mA Current (4-wire transducer)
+"EI-01100 24VDC Field Distribution CBMC"(plcTag_input  := "===PCD++VTR+MCP-KZ5_0_IN"); // software configuration required: SED.PXC.2905744 // hardware configuration required: Activated
+"TS-01100 Main Control Panel High Temperature Switch"(plcTag_input  := "===PCD++VTR+MCP-KZ5_1_IN"); // software configuration required: SED.SGO.011750-01 // hardware configuration required: Activated
+"JZ-01022 Condensate Reservoir Heater High Temperature Switch"(plcTag_input  := "===PCD++VTR+MCP-KZ5_2_IN"); // software configuration required: SED.OMG.CN7434 // hardware configuration required: Activated
+"JZ-01029 Condensate Stripping Tower Sump Heater High Temperature Switch"(plcTag_input  := "===PCD++VTR+MCP-KZ5_3_IN"); // software configuration required: SED.OMG.CN7434 // hardware configuration required: Activated
+"JZ-01022 Condensate Reservoir Heater Contactor"(plcTag_output => "===PCD++VTR+MCP-KZ6_1_OUT"); // software configuration required: SED.SIE.3RT2026-1BB40 // hardware configuration required: Activated
+"JZ-01029 Condensate Stripping Tower Sump Heater Contactor"(plcTag_output => "===PCD++VTR+MCP-KZ6_3_OUT"); // software configuration required: SED.SIE.3RT2026-1BB40 // hardware configuration required: Activated
+"AAH-01001 CAT Gas Alarm"(plcTag_output => "===PCD++VTR+MCP-KZ6a_0_OUT"); // software configuration required: SED.WRM.46111070 // hardware configuration required: Activated
+"AAH-01002 Com Drain Alarm"(plcTag_output => "===PCD++VTR+MCP-KZ6a_1_OUT"); // software configuration required: SED.WRM.46111070 // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ7 ESD-01002A Dryer Catwalk ESTOP Button N.C. Feedback, SED.SIE.3SB38012EA300CC0, , ===SAF++VTR+FLD-SF1 // software configuration required: SED.SIE.3SB38012EA300CC0 // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ7 ESD-01002B Main Control Panel Estop Button N.C. Feedback, SED.SIE.3SU1100-1HB20-1PG0, , ===SAF++VTR+MCP-SF1 // software configuration required: SED.SIE.3SU1100-1HB20-1PG0 // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ7 ESD-01002C Dryer Pull Cord, SED.IDEM.GLM-143053-AS, , ===SAF++VTR+FLD-SF2 // software configuration required: SED.IDEM.GLM-143053-AS // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ7 ESD-01002A Dryer Catwalk ESTOP Button N.O. Feedback, SED.SIE.3SB38012EA300CC0, , ===SAF++VTR+FLD-SF1 // software configuration required: SED.SIE.3SB38012EA300CC0 // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ7 ESD-01002B Main Control Panel Estop Button N.O. Feedback, SED.SIE.3SU1100-1HB20-1PG0, , ===SAF++VTR+MCP-SF1 // software configuration required: SED.SIE.3SU1100-1HB20-1PG0 // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ7 ESD-01002C Dryer Pull Cord, SED.IDEM.GLM-143053-AS, , ===SAF++VTR+FLD-SF2 // software configuration required: SED.IDEM.GLM-143053-AS // hardware configuration required: Activated
+// software generation failed: ===PCD++VTR+MCP-KZ8 SZ-01002 Spindle Drive VFD, SED.VAC.VACON0100-3L-0005-4-X-R02, , ===MVRF++VTR+FLD-TA2 // software configuration required: SED.VAC.VACON0100-3L-0005-4-X-R02 // hardware configuration required: Activated
+"TT-01022 Condensate Reservoir Heater Temperature"(plcTag_input  := "===PCD++VTR+MCP-KZ9_1_IN"); // software configuration required: GLO.F6SB/SB-20JJ30-E2X-KT/C-EP // hardware configuration required: 4..20 mA Current (4-wire transducer)
+"TT-01029 Condensate Stripping Tower Sump Heater Temperature"(plcTag_input  := "===PCD++VTR+MCP-KZ9_2_IN"); // software configuration required: GLO.F6SB/SB-20JJ30-E2X-KT/C-EP // hardware configuration required: 4..20 mA Current (4-wire transducer)
+
+// STATION: ===UCWF++VTR+FLD-TA1
+"SZ-70002 Cooling Water Heat Sink VFD"(plcTag_input  := "===UCWF++VTR+FLD-TA1_IN", plcTag_output => "===UCWF++VTR+FLD-TA1_OUT");
+
+// STATION: ===UCWF++VTR+FLD-TA2
+"SZ-70003 Cooling Water Pump VFD"(plcTag_input  := "===UCWF++VTR+FLD-TA2_IN", plcTag_output => "===UCWF++VTR+FLD-TA2_OUT");
+
+
+END_ORGANIZATION_BLOCK
+
+
+DATA_BLOCK "FT-50001 Biosolids Pipe Flow Meter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-BF1_IN
+// ===++SIT+INFD-BF1_OUT
+"IO_KRN.IFC300_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "FT-50008 Hopper Dillution Water Flow Meter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_2_IN
+// nan
+"IO_KEY.FD-H/R_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSL-50001 Infeed Hopper Low Level"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_3_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSH-50001 Infeed Hopper High Level"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_4_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "YIS-50001 Biosolids Pipe Ruptured disk Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_5_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50001A Biosolids Pipe Temperature A"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_6_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-50001A Biosolids Pipe Pressure A"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_7_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50001A Biosolids Pipe Temperature B"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ1_8_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-50001B Biosolids Pipe Pressure B"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_1_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50005A Preheater cold side Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_2_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-50006A Preheater cold Side Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_3_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50005B Preheater cold side Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_4_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-50006B Preheater cold Side Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_5_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "FT-50002 Preheater Hot side water Flow Meter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_6_IN
+// nan
+"IO_KEY.FD-H/R_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50002C Immersion Heater A Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_7_IN
+// nan
+"IO_IFM.TD2231_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50003A Preheater Hot Side Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ2_8_IN
+// nan
+"IO_IFM.TD2231_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50003B Preheater Hot Side Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ3_1_IN
+// nan
+"IO_IFM.TD2231_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-50004A Preheater Hot Side Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ3_2_IN
+// nan
+"IO_IFM.PI2796_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-50003B Preheater Hot Side Outlet Temperature_2.0"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ3_3_IN
+// nan
+"IO_IFM.TD2231_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-50008 Mixing Hopper Dilution Water Valve Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ3_4_IN
+// ===++SIT+INFD-KZ3_4_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-50008 Mixing Hopper Dilution Water Valve Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ3_5_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-50001A Hydrogen Sulfide Gas Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ4_1_IN
+// nan
+"IO_RCS.5100-006580_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-50001B Ammonia Gas Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-KZ4_2_IN
+// nan
+"IO_RCS.5100-015252_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-50007A Feed Tank Mixer A VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-TA4_IN
+// ===++SIT+INFD-TA4_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-50007B Feed Tank Mixer B VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-TA5_IN
+// ===++SIT+INFD-TA5_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-50007C Feed Tank Mixer C VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-TA6_IN
+// ===++SIT+INFD-TA6_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-50001 Biosolids Feed Pump VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD-TA7_IN
+// ===++SIT+INFD-TA7_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-50002A Immersion Tank Heater A SCR"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD.LVN1-KZ2_0_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-50002B Immersion Tank Heater B SCR"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD.LVN1-KZ2_1_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-50002 Hot Water Loop Pump Running Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+INFD.LVN1-KZ2_2_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-50002A Immersion Tank Heater A Contactor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+INFD.LVN1-KZ3_0_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-50002B Immersion Tank Heater B Contactor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+INFD.LVN1-KZ3_1_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-50002 Hot Water Loop Pump Contactor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+INFD.LVN1-KZ3_2_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AAH-50001 Gas Alarm"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+INFD.LVN1-KZ3_3_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-50002A Immersion Tank Heater A SCR_2.0"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+INFD.LVN1-KZ5_0_OUT
+"IO_analogOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-50002B Immersion Tank Heater B SCR_2.0"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+INFD.LVN1-KZ5_1_OUT
+"IO_analogOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01003A Blower Outlet Temperture"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ1_2_IN
+// nan
+"IO_SED.AUT.XTH-01000F-J_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01001A Blower Discharge O2 Transmitter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ1_3_IN
+// nan
+"IO_ROS.CX1100-A-050-F20-M7_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01008 Superheater Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ1_5_IN
+// nan
+"IO_SED.AUT.XTH-01000F-J_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01007 SDR Outlet Steam Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ2_1_IN
+// nan
+"IO_SED.AUT.XTH-01000F-J_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01006 Moisture Meter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ2_2_IN
+// nan
+"IO_IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01002 Steam Discharge Valve MOD Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ2_3_IN
+// ===++SIT+SDR-KZ2_3_OUT
+"IO_IFM.DP1213_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01002 Steam Discharge Valve MOD Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ2_4_IN
+// nan
+"IO_IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01014 Steam Inlet Valve MOD Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ2_5_IN
+// ===++SIT+SDR-KZ2_5_OUT
+"IO_IFM.DP1213_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01014 Steam Inlet Valve MOD Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ2_6_IN
+// nan
+"IO_IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01004B Condenser Selector Valve Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_1_IN
+// ===++SIT+SDR-KZ3_1_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01004B Condenser Selector Valve Closed Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_2_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01004A Vacor Bleed Selector Valve Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_3_IN
+// ===++SIT+SDR-KZ3_3_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01004A Vacor Bleed Selector Valve Closed Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_4_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01018 Discharge Knifegate Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_5_IN
+// nan
+"IO_SED.AUT.XTH-01000F-J_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01017 Bottom Dust Collector Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_6_IN
+// nan
+"IO_SED.AUT.XTH-01000F-J_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01016A Infeed Knifegate A Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_7_IN
+// ===++SIT+SDR-KZ3_7_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZSC-01016A Infeed Knifegate A Valve Closed Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ3_8_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01003B Steam Condenser Discharge Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_1_IN
+// nan
+"IO_SED.AUT.XTH-01000F-J_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01016B Infeed Knifegate B Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_2_IN
+// ===++SIT+SDR-KZ4_2_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZSC-01016B Infeed Knifegate B Valve Closed Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_3_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01018A Discharge Knifegate A Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_4_IN
+// ===++SIT+SDR-KZ4_4_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZSC-01018A Discharge Knifegate A Valve Closed Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_5_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01018B Discharge Knifegate B Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_6_IN
+// ===++SIT+SDR-KZ4_6_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZSC-01018B Discharge Knifegate B Valve Closed Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ4_7_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017A Cyclone Discharge Valve A Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ5_1_IN
+// ===++SIT+SDR-KZ5_1_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017A Cyclone Discharge Valve A Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ5_2_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017B Cyclone Discharge Valve B Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ5_3_IN
+// ===++SIT+SDR-KZ5_3_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017B Cyclone Discharge Valve B Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ5_4_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01001B Blower Discharge O2 Transmitter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ5_5_IN
+// nan
+"IO_ROS.CX1100-A-050-F20-M7_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01001C Blower Discharge O2 Transmitter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-KZ5_6_IN
+// nan
+"IO_ROS.CX1100-A-050-F20-M7_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01005 Blower VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-TA1_IN
+// ===++SIT+SDR-TA1_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01015A SDR Auger A VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-TA2_IN
+// ===++SIT+SDR-TA2_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01015B Auger B VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-TA3_IN
+// ===++SIT+SDR-TA3_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01019 Secondary Dryer Exit Belt VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-TA4_IN
+// ===++SIT+SDR-TA4_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01003 Condenser VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR-TA5_IN
+// ===++SIT+SDR-TA5_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01008 Super Heater SCR"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR.LVN1-KZ2_0_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01012 Top Auger Heat SCR"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR.LVN1-KZ2_1_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01013 Bottom Auger Heat SCR"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR.LVN1-KZ2_2_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01012 Auger Top Side Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===++SIT+SDR.LVN1-KZ2_3_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01018A KH5 Relay"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ4_1_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01018B KH6 Relay"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ4_2_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017A KH7 Relay"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ4_3_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017B KH8 Relay"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ4_4_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01008A Superheater Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ5_1_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01012 Auger Top Side Temperature_2.0"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ5_2_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01013 Auger Bottom Side Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===++SIT+SDR.LVN1-KZ5_3_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01018 Condensate Reservoir Pump VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===CSF++VTR+FLD-TA1_IN
+// ===CSF++VTR+FLD-TA1_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01023 Condensate Stripping Tower Sump Pump VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===CSF++VTR+FLD-TA2_IN
+// ===CSF++VTR+FLD-TA2_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01017 Desuperheating Pump VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===CSF++VTR+FLD-TA3_IN
+// ===CSF++VTR+FLD-TA3_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01012 Sludge Steam Blower VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===MVRF++VTR+FLD-TA1_IN
+// ===MVRF++VTR+FLD-TA1_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01002 Spindle Drive VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===MVRF++VTR+FLD-TA2_IN
+// ===MVRF++VTR+FLD-TA2_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01008 Direct Application Pump VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===MVRF++VTR+FLD-TA3_IN
+// ===MVRF++VTR+FLD-TA3_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01001B Sludge Leveling Pump B VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===MVRF++VTR+FLD-TA4_IN
+// ===MVRF++VTR+FLD-TA4_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01001A Sludge Leveling Pump A VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===MVRF++VTR+FLD-TA5_IN
+// ===MVRF++VTR+FLD-TA5_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-01009 Varcor Dry Solids Auger VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===MVRF++VTR+FLD-TA6_IN
+// ===MVRF++VTR+FLD-TA6_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01023 Condensate Stripping Tower Sump Pump Outlet Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ1_5_IN
+// ===PCD++VTR+FLD-KZ1_5_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01017 Desuperheating Pump Outlet Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ1_6_IN
+// ===PCD++VTR+FLD-KZ1_6_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01002A H2S Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ1_7_IN
+// nan
+"IO_RCS.5100-006580_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01002B NH3 Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ1_8_IN
+// nan
+"IO_RCS.5100-015252_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01006A Spindle Outlet Valve Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_1_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01006B Spindle Outlet Valve Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_2_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01006 Spindle Outlet Valve Bypass Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_3_IN
+// ===PCD++VTR+FLD-KZ10_3_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-71001 Compressed Air Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_4_IN
+// nan
+"IO_IFM.PN7694_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01033 Scraper Air Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_5_IN
+// nan
+"IO_IFM.PN7694_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XC-01034A Dryer Scraper Engage Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_6_IN
+// ===PCD++VTR+FLD-KZ10_6_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XC-01034B Dryer Scraper Retract Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ10_7_IN
+// ===PCD++VTR+FLD-KZ10_7_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-70001 Cooling Water Regulated Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ11_1_IN
+// nan
+"IO_IFM.PN7694_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-70003A Cooling Water Pump Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ11_2_IN
+// nan
+"IO_IFM.PN7694_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-70003B Cooling Water Pump Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ11_3_IN
+// nan
+"IO_IFM.PN7694_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-70002A Cooling Water Heat Sink Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ11_4_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-70002B Cooling Water Heat Sink Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ11_5_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-70002 Cooling Water Purge Auto Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ11_6_IN
+// ===PCD++VTR+FLD-KZ11_6_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01010 Compressor Bypass Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ12_1_IN
+// ===PCD++VTR+FLD-KZ12_1_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01010 Dryer Vapor Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ12_2_IN
+// nan
+"IO_IFM.PI2789_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01003B Spindle Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ12_3_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01005 Spindle Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ12_4_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01010 Dryer Vapor Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ12_5_IN
+// nan
+"IO_IFM.TD2273_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSH-01007 Dryer HI Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ12_6_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01039 Dryer Back door bath Temperature 1"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_1_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01038 Dryer Back door bath Temperature 2"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_2_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01037 Dryer Back door bath Temperature 3"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_3_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01036 Dryer Back door bath Temperature 4"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_4_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01007A Dryer Bath Level Pressure 1"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_5_IN
+// nan
+"IO_IFM.PI1708_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01007B Dryer Bath Level Pressure 2"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_6_IN
+// nan
+"IO_IFM.PI1708_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01007 Dryer Level Sensor Flush Valve Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_7_IN
+// ===PCD++VTR+FLD-KZ13_7_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01007 Dryer Level Sensor Flush Valve Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ13_8_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSL-01011 PRS Low level"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_1_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSH-01011 PRS High level"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_2_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XC-01011 PRS Level valve Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_3_IN
+// ===PCD++VTR+FLD-KZ14_3_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XC-01011 PRS Level valve Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_4_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01035 Blowdown Tower Vapor temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_5_IN
+// nan
+"IO_IFM.TD2253_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01001A H2S Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_6_IN
+// nan
+"IO_RCS.5100-006580_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AT-01001B NH3 Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ14_7_IN
+// nan
+"IO_RCS.5100-015252_AI.IFM.DP2200_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01023 Stripping Tower Water Makeup Valve Control Signal"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ15_1_IN
+// ===PCD++VTR+FLD-KZ15_1_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01023 Stripping Tower Water Makeup Valve Position Feedback"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ15_2_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01025 Stripping Tower Discharge Pump Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ15_3_IN
+// nan
+"IO_IFM.PI1709_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01032B Condensate Reservoir Strainer Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ15_5_IN
+// nan
+"IO_IFM.PI1709_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01001 Fresh Water Supply Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ2_4_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01008A Direct Application Pump Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ2_5_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01008B Direct Application Pump Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ2_6_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01019 Direct Application Pump Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ2_7_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01015 DA Pump Seal Flush Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ3_7_IN
+// nan
+"IO_IFM.PN7694_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01015 DA Pump Seal Flush Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ3_8_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01030A Distillate Condenser Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_1_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01030B Distillate Condenser Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_2_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01030A Distillate Condenser Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_3_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01030B Distillate Condenser Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_4_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSH-01031 Distillate Phase Seperator HI Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_5_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSL-01031 Distillate Phase Seperator LO Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_6_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01031 Distillate Phase Separator Drain Auto Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ4_7_IN
+// ===PCD++VTR+FLD-KZ4_7_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01013 Sludge Steam Blower Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_1_IN
+// nan
+"IO_IFM.PI2789_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01012 Sludge Steam Blower Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_2_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01014 Sludge Steam Blower Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_3_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01016 Sludge Steam Blower Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_4_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01036 Condensate Stripping Tower Sump Heater Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_5_IN
+// nan
+"IO_IFM.TD2273_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSH-01023 Condensate Stripping Tower Sump HI Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_6_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSL-01023 Condensate Stripping Tower Sump LO Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_7_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LT-01023 Condensate Stripping Tower Sump Level Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ5_8_IN
+// nan
+"IO_KEY.FL001_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01028B Condensate Stripping Tower Top Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_1_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01028A Condensate Stripping Tower Bottom Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_2_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSH-01018 Condensate Reservoir HI Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_3_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LSL-01018 Condensate Reservoir LO Level Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_4_IN
+// nan
+"IO_IFM.LMC502_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "LT-01018 Condensate Reservoir Level Sensor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_5_IN
+// nan
+"IO_KEY.FL001_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01035 Condensate Reservoir Heater Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_6_IN
+// nan
+"IO_IFM.TD2273_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XV-01007B Dryer Drain Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_7_IN
+// ===PCD++VTR+FLD-KZ6_7_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01001 Condensate Reservoir Fill Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ6_8_IN
+// ===PCD++VTR+FLD-KZ6_8_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01020 Condensate Reservoir Pump Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_1_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01005 Condensate Reservoir Pump Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_2_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01021 Condensate Reservoir Pump Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_3_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01008C Upper DA Manifold Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_4_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZS-01002 Dryer Spindle Position Limit Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_6_IN
+// nan
+"IO_IFM.ALXXXX_DI_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01003A Spindle Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_7_IN
+// nan
+"IO_IFM.PI2797_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01004 Spindle Inlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ7_8_IN
+// nan
+"IO_IFM.TD2273_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01017A Desuperheating Pump Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_1_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01025 Condensate Stripping Tower Sump Pump Inlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_2_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01026 Condensate Stripping Tower Sump Pump Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_3_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01026 Condensate Stripping Tower Sump Pump Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_4_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-0103A Condensate Cooler Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_5_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-0103A Condensate Cooler Outlet Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_6_IN
+// nan
+"IO_IFM.TD2243_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01017B Desuperheating Pump Outlet Pressure"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ8_7_IN
+// nan
+"IO_IFM.PI2794_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01007A Dryer Level Pressure A"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ9_1_IN
+// nan
+"IO_IFM.PI2789_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PT-01007B Dryer Level Pressure B"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ9_2_IN
+// nan
+"IO_IFM.PI2789_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "XC-01040A Grease Pump Air Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+FLD-KZ9_6_IN
+// ===PCD++VTR+FLD-KZ9_6_OUT
+"IO_IFM.ALXXXX_DO_IOLink"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ZV-01006 Spindle Outlet Valve"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===PCD++VTR+MCP-KZ10_0_OUT
+"IO_analogOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "PCV-01033 Scraper Auto Pressure Regulator"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===PCD++VTR+MCP-KZ10_1_OUT
+"IO_SMC.ITV3050-04N4N4_AQ"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "FT-01012 Sludge Steam Blower Outlet Flow Transmitter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ11_0_IN
+// nan
+"IO_analogInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "EI-01100 24VDC Field Distribution CBMC"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ5_0_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TS-01100 Main Control Panel High Temperature Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ5_1_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01022 Condensate Reservoir Heater High Temperature Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ5_2_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01029 Condensate Stripping Tower Sump Heater High Temperature Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ5_3_IN
+// nan
+"IO_digitalInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01022 Condensate Reservoir Heater Contactor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===PCD++VTR+MCP-KZ6_1_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "JZ-01029 Condensate Stripping Tower Sump Heater Contactor"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===PCD++VTR+MCP-KZ6_3_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AAH-01001 CAT Gas Alarm"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===PCD++VTR+MCP-KZ6a_0_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "AAH-01002 Com Drain Alarm"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// nan
+// ===PCD++VTR+MCP-KZ6a_1_OUT
+"IO_digitalOutput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DATA_BLOCK "TT-01022 Condensate Reservoir Heater Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ9_1_IN
+// nan
+"IO_analogInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TT-01029 Condensate Stripping Tower Sump Heater Temperature"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===PCD++VTR+MCP-KZ9_2_IN
+// nan
+"IO_analogInput"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-70002 Cooling Water Heat Sink VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===UCWF++VTR+FLD-TA1_IN
+// ===UCWF++VTR+FLD-TA1_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SZ-70003 Cooling Water Pump VFD"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+// CAEX IMPORT:
+// ===UCWF++VTR+FLD-TA2_IN
+// ===UCWF++VTR+FLD-TA2_OUT
+"IO_VAC.VACON0100_profinet"
+
+BEGIN
+
+END_DATA_BLOCK
+
