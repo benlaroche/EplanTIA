@@ -7,13 +7,13 @@ BEGIN
 
 
 // STATION: ===++SIT+HVAC.PD1-TA2
-"SZ-54001 Odor Handling Blower VFD"(plcTag_input  := "===++SIT+HVAC.PD1-TA2_IN", plcTag_output => "===++SIT+HVAC.PD1-TA2_OUT");
+"35-SZ-001 Odor Handling Blower VFD"(plcTag_input  := "===++SIT+HVAC.PD1-TA2_IN", plcTag_output => "===++SIT+HVAC.PD1-TA2_OUT");
 
 
 END_ORGANIZATION_BLOCK
 
 
-DATA_BLOCK "SZ-54001 Odor Handling Blower VFD"
+DATA_BLOCK "35-SZ-001 Odor Handling Blower VFD"
 { S7_Optimized_Access := 'TRUE' }
 VERSION : 0.1
 NON_RETAIN

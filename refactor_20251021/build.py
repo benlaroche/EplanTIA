@@ -20,7 +20,8 @@ import math
 # anything inside {{}} corresponds to replacement text inside a template
 
 # Table details: eplan export name and column names
-EPLAN_EXPORT_XLSX = 'eplan_export_5.xlsx'
+EPLAN_EXPORT_XLSX = 'eplan_export_6.xlsx'
+
 STATION_ID = '{{STATION ID}}'
 FULL_DEVICE_TAG = '{{FULL DEVICE TAG}}'
 CPU_NAME = 'cpu name'
@@ -71,6 +72,7 @@ PART_NUMBER_AND_CONVERTER = 'part number and converter'
 
 # Table details: auditing
 HARDWARE_CONFIGURATION_REQUIRED = 'hardware configuration required'
+IO_CHECK_OUT = 'IO check out'
 
 # Non export specific xml formated templates for aml
 commonTemplatePath = 'commonTemplates/'
@@ -99,6 +101,7 @@ TEMPLATE_SLOT_LINKS = '<!-- @slot:LINKS-->'
 # Output file directory and names
 output_path = 'output/'
 GENERATED_TABLE = output_path + 'generated_table.csv'
+GENERATED_IO_CHECK_OUT_TABLE = output_path + 'generated_IO_check_out_table.csv'
 GENERATED_PROJECT = output_path + 'generated_project.aml'
 
 # templates for source code
@@ -135,6 +138,21 @@ eplan_df.loc[cond_part_number & cond_eplan_is_nan & cond_channel_is_not_nan, EPL
 # hardware map
 hardware_map_df = pd.read_excel(HARDWARE_MAP_XLSX)
 
+#clean up the type identifier column since people keep removing or adding spaces
+hardware_map_df[EPLAN_TYPE_IDENTIFIER] = (
+    hardware_map_df[EPLAN_TYPE_IDENTIFIER]
+    .astype("string")
+    .str.replace(r"\s+", "", regex=True)
+    .str.lower()
+)
+
+eplan_df[EPLAN_TYPE_IDENTIFIER] = (
+    eplan_df[EPLAN_TYPE_IDENTIFIER]
+    .astype("string")
+    .str.replace(r"\s+", "", regex=True)
+    .str.lower()
+)
+
 hardware_map_df_dropparts = hardware_map_df.drop(columns=PART_NUMBER)
 type_match_df = eplan_df.merge(
     hardware_map_df_dropparts.dropna(subset=[EPLAN_TYPE_IDENTIFIER]),
@@ -152,7 +170,9 @@ part_match_df = unmatched_from_export.merge(
     indicator=True
 ).set_index(unmatched_from_export.index)
 
+# create the table matching by part and type
 table = pd.concat([part_match_df, matched_by_type]).sort_index()
+
 # indicate which rows didn't have a match and which ones need manual configuration later on
 table['part number missing'] = table['_merge'] != "both"
 table[HARDWARE_CONFIGURATION_REQUIRED] = ~table[EPLAN_TYPE_IDENTIFIER].isin(hardware_map_df[EPLAN_TYPE_IDENTIFIER])
@@ -180,23 +200,39 @@ else:
     table = table.copy()  # Proceed with the original DataFrame
 
 # remove duplicate/unnecessary rows, mainly for AI/AO channels that come in with two rows instead of one
-SUBSTRING_CONNECTION_NOT_USED = 'Connection - Not Used'
+SUBSTRING_CONNECTION_NOT_USED = 'connection-notused'
 KEY_COLUMNS = [FULL_DEVICE_TAG, SLOT_NUMBER, CHANNEL]
 
-table = (
-    table.assign(is_desired=~table[EPLAN_TYPE_IDENTIFIER].str.contains(SUBSTRING_CONNECTION_NOT_USED, na=False))
-    # Sort by key columns first to group pairs, then by the priority column
-    # .sort_values(by=KEY_COLUMNS + ['is_desired'], ascending=[True, True, True, False])
-    # Drop duplicates based on the key columns, keeping the top prioritized row
-    .drop_duplicates(subset=KEY_COLUMNS, keep='first')
-    # Remove the temporary column
-    .drop(columns=['is_desired'])
-    .reset_index(drop=True)
-)
+# 1. Separate the rows we *know* we want to keep (the "good" data)
+# This handles the rule: "never drop a row that doesn't have the substring"
+desired_rows = table[~table[EPLAN_TYPE_IDENTIFIER].str.contains(SUBSTRING_CONNECTION_NOT_USED, na=False)].copy()
+
+# 2. Separate the rows that have the "connection-notused" substring (the "bad" data)
+# These are the only rows that should ever be subject to a potential drop
+undesired_rows = table[table[EPLAN_TYPE_IDENTIFIER].str.contains(SUBSTRING_CONNECTION_NOT_USED, na=False)].copy()
+
+
+# 3. Apply the de-duplication logic *only* to the "bad" data frame
+# If multiple "bad" rows exist for the same key, keep only one of them.
+# The 'keep="first"' ensures we drop the *subsequent* duplicates within the undesired group.
+if not undesired_rows.empty:
+    cleaned_undesired_rows = undesired_rows.drop_duplicates(
+        subset=KEY_COLUMNS,
+        keep='first'
+    )
+else:
+    cleaned_undesired_rows = undesired_rows
+
+
+# 4. Combine the "good" data (which was never filtered by key) and the now-unique "bad" data
+table = pd.concat([desired_rows, cleaned_undesired_rows], ignore_index=True)
+table = table.reset_index(drop=True)
+
+
 
 
 # uncomment to see result before doing more processing
-# print(tabulate.tabulate(table, headers="keys", tablefmt="psql"))
+print(tabulate.tabulate(table, headers="keys", tablefmt="psql"))
 
 # endregion
 
@@ -305,6 +341,9 @@ for index, row in table[table[CPU_NAME].isna()].iterrows():
         TYPE_IDENTIFIER: table.loc[index, TYPE_IDENTIFIER],
         TYPE_IDENTIFIER_1: str(table.loc[index, TYPE_IDENTIFIER_1])
     })
+
+    # mark for IO check out
+    table.loc[index, IO_CHECK_OUT] = 'station'
 
     # cpu memory allocation
     inputAddress = int(0)
@@ -439,6 +478,9 @@ for index, row in table[table[CPU_NAME].isna()].iterrows():
             NODE_UUID: table.loc[first_row_index, NODE_UUID],
             TYPE_IDENTIFIER: str(table.loc[first_row_index, TYPE_IDENTIFIER])
         })
+
+        # mark for IO check out
+        table.loc[first_row_index, IO_CHECK_OUT] = 'station'
 
         # new addresses for each station
         address = str()
@@ -613,6 +655,7 @@ for index, row in table[table[CPU_NAME].isna()].iterrows():
                 shared_channel = ''
                 shared_channel_df = subsequent_df.drop(subsequent_index)
                 if shared_channel_df[CHANNEL].isin([subsequent_row[CHANNEL]]).any():
+
                     if subsequent_row[CHANNEL] not in shared_channel_dict:
                         shared_channel_dict[subsequent_row[CHANNEL]] = 0
                     else:
@@ -763,6 +806,13 @@ table[FUNCTION_TEXT] = table[FUNCTION_TEXT].replace('Spare', np.nan)
 softwareMap_df = pd.read_excel(SOFTWARE_MAP_XLSX)
 softwareMap_df = softwareMap_df.replace(np.nan, NONE_COMPARE)
 
+softwareMap_df[EPLAN_TYPE_IDENTIFIER] = (
+    softwareMap_df[EPLAN_TYPE_IDENTIFIER]
+    .astype("string")
+    .str.replace(r"\s+", "", regex=True)
+    .str.lower()
+)
+
 # combined look up key
 softwareMap_df[PART_NUMBER_AND_CONVERTER] = (
         softwareMap_df[END_DEVICE_PART_NUMBER].astype(str) +
@@ -789,14 +839,14 @@ for cpu_name, cpu_df in cpu_groups:
     idbs = str()
     station_id = str()
     for index, row in cpu_df.iterrows():
-        # must have function text and a plc tag to make a call
 
+        # must have function text and a plc tag to make a call
         # some are not used, don't make software
         function_text_str = str(row[FUNCTION_TEXT]).lower()
         is_not_used = "not used" in function_text_str
 
         if pd.notna(row[FUNCTION_TEXT]) and (pd.notna(row[INPUT_PLC_TAG_NAME]) or pd.notna(row[OUTPUT_PLC_TAG_NAME])) and (not is_not_used):
-            table.loc[index, 'IO Check Out Required'] = 'True'
+            table.loc[index, IO_CHECK_OUT] = table.loc[index, IO_CHECK_OUT] + 'end device'
             # new instance db and call for each row
             ob_idb_call = str()
             db = str()
@@ -909,4 +959,9 @@ for cpu_name, cpu_df in cpu_groups:
 # region Generated Table Output
 table.to_csv(GENERATED_TABLE, index=False)
 
+ioCheckOutTable = table.dropna(subset=[IO_CHECK_OUT])
+ioCheckOutTable = ioCheckOutTable[[IO_CHECK_OUT,CPU_NAME,STATION_ID,PART_NUMBER,END_DEVICE_FULL_DEVICE_TAG,
+                         END_DEVICE_PART_NUMBER, CONVERTER_PART_NUMBER, INPUT_PLC_TAG_NAME, OUTPUT_PLC_TAG_NAME, DATA_BLOCK_NAME]]
+
+ioCheckOutTable.to_csv(GENERATED_IO_CHECK_OUT_TABLE, index=False)
 # endregion
