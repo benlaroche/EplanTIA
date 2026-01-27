@@ -20,7 +20,7 @@ import math
 # anything inside {{}} corresponds to replacement text inside a template
 
 # Table details: eplan export name and column names
-EPLAN_EXPORT_XLSX = 'eplan_export_6.xlsx'
+EPLAN_EXPORT_XLSX = 'eplan_export_7.xlsx'
 
 STATION_ID = '{{STATION ID}}'
 FULL_DEVICE_TAG = '{{FULL DEVICE TAG}}'
@@ -232,7 +232,7 @@ table = table.reset_index(drop=True)
 
 
 # uncomment to see result before doing more processing
-print(tabulate.tabulate(table, headers="keys", tablefmt="psql"))
+# print(tabulate.tabulate(table, headers="keys", tablefmt="psql"))
 
 # endregion
 
@@ -846,7 +846,7 @@ for cpu_name, cpu_df in cpu_groups:
         is_not_used = "not used" in function_text_str
 
         if pd.notna(row[FUNCTION_TEXT]) and (pd.notna(row[INPUT_PLC_TAG_NAME]) or pd.notna(row[OUTPUT_PLC_TAG_NAME])) and (not is_not_used):
-            table.loc[index, IO_CHECK_OUT] = table.loc[index, IO_CHECK_OUT] + 'end device'
+            table.loc[index, IO_CHECK_OUT] = str(table.loc[index, IO_CHECK_OUT]) + 'end device'
             # new instance db and call for each row
             ob_idb_call = str()
             db = str()
